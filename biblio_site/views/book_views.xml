@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ir.ui.view enregistre une vue dans Odoo. id lui attribue un identifiant XML réutilisable. -->
+    <record id="biblio_web_book_view_list" model="ir.ui.view">
+        <!-- Nom technique de la vue. La ligne suivante indique quel modèle elle affiche. -->
+        <field name="name">biblio.web.book.list</field>
+        <field name="model">biblio.web.book</field>
+        <!-- arch contient la description XML de l’écran. Ici, list affiche un livre par ligne. -->
+        <field name="arch" type="xml">
+            <list>
+                <!-- Chaque field devient une colonne : ici le titre, puis l’auteur et le nombre disponible. -->
+                <field name="name"/>
+                <field name="author"/>
+                <field name="copies_available"/>
+                <!-- boolean_toggle affiche un interrupteur pour publier ou retirer un livre du site. -->
+                <field name="is_published" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- La vue form permet de consulter et de modifier un seul livre. -->
+    <record id="biblio_web_book_view_form" model="ir.ui.view">
+        <field name="name">biblio.web.book.form</field>
+        <field name="model">biblio.web.book</field>
+        <field name="arch" type="xml">
+            <form>
+                <!-- sheet encadre la fiche. oe_title et h1 mettent le titre du livre en évidence. -->
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <!-- Les deux groupes intérieurs organisent les champs côte à côte quand la place le permet. -->
+                    <group>
+                        <group>
+                            <field name="author"/>
+                            <field name="copies_available"/>
+                        </group>
+                        <group>
+                            <field name="is_published"/>
+                            <!-- Le personnel lit cette note dans le formulaire interne. -->
+                            <field name="internal_note"/>
+                        </group>
+                    </group>
+                    <field name="summary"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Cette action ouvre un écran Odoo. res_model désigne les livres et list,form ouvre la liste puis la fiche choisie. -->
+    <record id="biblio_web_book_action" model="ir.actions.act_window">
+        <field name="name">Livres du site</field>
+        <field name="res_model">biblio.web.book</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu principal du personnel. Le sous-menu utilise parent pour s’y rattacher et action pour ouvrir les livres. -->
+    <menuitem id="biblio_web_menu_root" name="Médiathèque en ligne"/>
+    <menuitem id="biblio_web_book_menu" name="Livres du site" parent="biblio_web_menu_root" action="biblio_web_book_action"/>
+</odoo>

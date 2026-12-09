@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- noupdate="1" charge les exemples à l’installation et conserve ensuite les modifications du personnel lors des mises à jour. -->
+<odoo noupdate="1">
+    <!-- record crée un livre. book_1 est son identifiant XML stable ; l’adresse publique utilise son identifiant numérique en base. -->
+    <record id="book_1" model="biblio.web.book">
+        <field name="name">Le Petit Prince</field>
+        <field name="author">Antoine de Saint-Exupéry</field>
+        <!-- Trois exemplaires donnent le statut « Disponible » sur la liste. -->
+        <field name="copies_available">3</field>
+        <field name="summary">Un aviateur rencontre, dans le désert, un petit prince venu d'une autre planète.</field>
+        <field name="internal_note">Exemplaire 2 à remplacer (couverture abîmée)</field>
+        <!-- eval demande à Odoo de lire True comme une valeur booléenne : la case « Publié sur le site » est cochée. -->
+        <field name="is_published" eval="True"/>
+    </record>
+    <!-- Ce livre est publié même avec zéro exemplaire : il reste visible avec le statut « Tous empruntés ». -->
+    <record id="book_2" model="biblio.web.book">
+        <field name="name">L'Étranger</field>
+        <field name="author">Albert Camus</field>
+        <field name="copies_available">0</field>
+        <field name="summary">Meursault, un homme indifférent à tout, commet un meurtre sur une plage d'Alger.</field>
+        <field name="internal_note">Commande en cours chez le fournisseur</field>
+        <field name="is_published" eval="True"/>
+    </record>
+    <!-- is_published est omis pour ce livre. La case garde sa valeur par défaut, False : sa fiche publique renvoie une 404. -->
+    <record id="book_3" model="biblio.web.book">
+        <field name="name">Nouveauté de la rentrée</field>
+        <field name="author">(sous embargo)</field>
+        <field name="summary">Pas encore annoncé : ne doit pas être visible sur le site.</field>
+        <field name="internal_note">Embargo jusqu'au 15/01</field>
+    </record>
+</odoo>

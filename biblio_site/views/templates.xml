@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo combine le nom du module et cet id : le contrôleur appelle donc biblio_site.books. -->
+    <template id="books" name="Nos livres">
+        <!-- t-call reprend le menu, le thème et le pied de page du site. -->
+        <t t-call="website.layout">
+            <!-- container limite la largeur du contenu ; my-5 laisse une marge au-dessus et en dessous. -->
+            <div class="container my-5">
+                <h1>Nos livres</h1>
+                <ul>
+                    <!-- À chaque tour, book désigne un livre de la liste books. -->
+                    <li t-foreach="books" t-as="book">
+                        <!-- t-attf-href construit l’adresse : avec book.id égal à 3, le lien vaut /livres/3. -->
+                        <a t-attf-href="/livres/#{book.id}"><t t-out="book.name"/></a>
+                        — <t t-out="book.author"/>
+                        <!-- t-if teste le nombre disponible pour ce livre. Si le test échoue, QWeb affiche le span t-else suivant. -->
+                        <span t-if="book.copies_available > 0">Disponible</span>
+                        <span t-else="">Tous empruntés</span>
+                    </li>
+                </ul>
+            </div>
+        </t>
+    </template>
+
+    <template id="book_page" name="Fiche du livre">
+        <t t-call="website.layout">
+            <div class="container my-5">
+                <a href="/livres">← Tous les livres</a>
+                <!-- t-out évalue book.name puis affiche son contenu. Si le titre contient
+                     un signe inférieur (&lt;), le visiteur voit ce caractère à l’écran :
+                     le navigateur ne le prend pas pour le début d’une balise HTML. -->
+                <h1 t-out="book.name"/>
+                <p>Auteur : <t t-out="book.author"/></p>
+                <!-- t-field lit un champ du modèle et utilise son type pour le présenter. Pour le résumé, Odoo conserve les retours à la ligne. -->
+                <p>Résumé : <span t-field="book.summary"/></p>
+                <!-- Ici le champ est un entier. Avec un champ Date, la même directive utiliserait le format de la langue du visiteur. -->
+                <p>Exemplaires disponibles : <span t-field="book.copies_available"/></p>
+            </div>
+        </t>
+    </template>
+
+    <!-- parent_id rattache le lien au menu principal du site web. -->
+    <record id="menu_nos_livres" model="website.menu">
+        <!-- name donne le texte cliquable, url sa destination. ref retrouve le menu parent par son identifiant XML. -->
+        <field name="name">Nos livres</field>
+        <field name="url">/livres</field>
+        <field name="parent_id" ref="website.main_menu"/>
+    </record>
+</odoo>
